@@ -3,6 +3,7 @@ plugins {
 	kotlin("plugin.spring") version "2.4.21"
 	id("org.springframework.boot") version "4.2.0"
 	id("io.spring.dependency-management") version "1.1.7"
+	kotlin("plugin.jpa") version "2.4.21"
 }
 
 group = "com.misterjerry"
@@ -25,6 +26,10 @@ dependencies {
 	testImplementation("org.springframework.boot:spring-boot-starter-webmvc-test")
 	testImplementation("org.jetbrains.kotlin:kotlin-test-junit5")
 	testRuntimeOnly("org.junit.platform:junit-platform-launcher")
+	implementation ("org.springframework.boot:spring-boot-starter-data-jpa")
+
+	runtimeOnly("com.h2database:h2")
+	implementation("org.springframework.boot:spring-boot-h2console")
 }
 
 kotlin {
