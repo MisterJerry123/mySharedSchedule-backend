@@ -1,4 +1,5 @@
 package com.misterjerry.mysharedschedule.data.entity
+
 import com.misterjerry.mysharedschedule.domain.model.StatusType
 import jakarta.persistence.Column
 import jakarta.persistence.Entity
@@ -12,11 +13,11 @@ import jakarta.persistence.Table
 data class User(
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    val userId: Long,
+    val userId: Long = 0,
     @Column(unique = true, nullable = false)
     val email: String,
     @Column(nullable = false)
-    val password:String,
+    val password: String,
     @Column(nullable = false)
     val name: String,
     @Column(nullable = false)
